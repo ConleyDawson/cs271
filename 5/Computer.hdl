@@ -18,5 +18,8 @@ CHIP Computer {
     IN reset;
 
     PARTS:
-    //// Replace this comment with your code.
+
+    CPU(inM=ramOut, instruction=romOut, reset=reset, outM=ramIn, writeM=loadRam, addressM[0..13]=ramAddress, pc=romAddress);
+    ROM32K(address=romAddress, out=romOut);
+    RAM16K(in=ramIn, load=loadRam, address=ramAddress, out=ramOut);
 }
