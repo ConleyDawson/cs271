@@ -76,4 +76,16 @@ typedef enum jump_id {
     JMP_REGARDLESS,
 } jump_id;
 
+typedef enum dest_id {
+    DEST_INVALID = -1,
+    DEST_NULL,
+    DEST_M,
+    DEST_D,
+    DEST_MD,
+    DEST_A,
+    DEST_AM,
+    DEST_AD,
+    DEST_AMD,
+} dest_id;
+
 #endif
