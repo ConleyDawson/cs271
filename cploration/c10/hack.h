@@ -1,6 +1,7 @@
 #ifndef __HACK_H__
 #define __HACK_H__
 
+#include <string.h>
 #define NUM_PREDEFINED_SYMBOLS 23
 
 typedef enum symbol_id {
@@ -121,5 +122,29 @@ typedef enum comp_id {
     COMP_D_AND_M = 64,
     COMP_D_OR_M = 85,
 } comp_id;
+
+static inline jump_id str_to_jumpid(const char *s) {
+    jump_id id = JMP_INVALID;
+
+    if (s == NULL) {
+        id = JMP_NULL;
+    } else if (strcmp(s, "JGT") == 0) {
+        id = JMP_GREATER_THAN;
+    } else if (strcmp(s, "JEQ") == 0) {
+        id = JMP_EQUAL_TO;
+    } else if (strcmp(s, "JGE") == 0) {
+        id = JMP_GREATER_THAN_OR_EQUAL_TO;
+    } else if (strcmp(s, "JLT") == 0) {
+        id = JMP_LESS_THAN;
+    } else if (strcmp(s, "JNE") == 0) {
+        id = JMP_NOT_EQUAL_TO;
+    } else if (strcmp(s, "JLE") == 0) {
+        id = JMP_LESS_THAN;
+    } else if (strcmp(s, "JMP") == 0) {
+        id = JMP_REGARDLESS;
+    }
+
+    return id;
+};
 
 #endif
