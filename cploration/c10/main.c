@@ -9,6 +9,8 @@
 #include "error.h"
 #include "symtable.h"
 
+#define MAX_INSTRUCTION_COUNT 30000
+
 int main(int argc, const char *argv[])
 {		
 
@@ -23,10 +25,13 @@ int main(int argc, const char *argv[])
 		exit_program(EXIT_CANNOT_OPEN_FILE, argv[1]);
 	}
 
-	parse(fin);
+	instruction *instructions = malloc(MAX_INSTRUCTION_COUNT * sizeof(instruction));
+
+	int num_instructions = parse(fin, instructions);
 	symtable_display_table();
 
 	fclose(fin);
+	free(instructions);
 }
 
 
