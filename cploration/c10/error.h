@@ -13,6 +13,9 @@ typedef enum exitcode {
     EXIT_INVALID_LABEL,
     EXIT_SYMBOL_ALREADY_EXISTS,
     EXIT_INVALID_A_INSTR,
+    EXIT_INVALID_C_DEST,
+    EXIT_INVALID_C_COMP,
+    EXIT_INVALID_C_JUMP,
 } exitcode;
 
 void exit_program(enum exitcode code, ...);

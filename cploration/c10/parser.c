@@ -73,6 +73,7 @@ void parse(FILE * file){
 			if (!parse_A_instruction(line, &instr.instruction_content.a_instruction)) {
 				exit_program(EXIT_INVALID_A_INSTR, line_num, line);
 			}
+			instr.type = A_TYPE;
 
 		} else if (is_label(line)) {
 
@@ -91,6 +92,25 @@ void parse(FILE * file){
 
 		} else if (is_Ctype(line)) {
 			inst_type = 'C';
+
+			char* tmp_line = malloc(MAX_LINE_LENGTH);
+			strcpy(tmp_line, line);
+
+			c_instruction *c_instr = &instr.instruction_content.c_instruction;
+
+			parse_C_instruction(tmp_line, c_instr);
+
+			if (c_instr->dest) {
+				exit_program(EXIT_INVALID_C_DEST, line_num, line);
+			}
+			if (c_instr->comp) {
+				exit_program(EXIT_INVALID_C_COMP, line_num, line);
+			}
+			if (c_instr->jump) {
+				exit_program(EXIT_INVALID_C_JUMP, line_num, line);
+			}
+			instr.type = C_TYPE;
+
 		}
 		// printf("%u: %c  %s\n", instr_num, inst_type, line);
 		instr_num++;
