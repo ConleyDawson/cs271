@@ -28,7 +28,6 @@ int main(int argc, const char *argv[])
 	instruction *instructions = malloc(MAX_INSTRUCTION_COUNT * sizeof(instruction));
 
 	int num_instructions = parse(fin, instructions);
-	symtable_display_table();
 
 	fclose(fin);
 	free(instructions);

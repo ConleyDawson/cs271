@@ -70,10 +70,13 @@ int parse(FILE * file, instruction *instructions) {
 		if (is_Atype(line)) {
 
 			inst_type = 'A';
-			if (!parse_A_instruction(line, &instr.instruction_content.a_instruction)) {
+			a_instruction a_instr = instr.instruction_content.a_instruction;
+			if (!parse_A_instruction(line, &a_instr)) {
 				exit_program(EXIT_INVALID_A_INSTR, line_num, line);
 			}
 			instr.type = A_TYPE;
+
+			printf("A: %d\n", a_instr.is_addr ? a_instr.location.address : a_instr.location.label);
 
 		} else if (is_label(line)) {
 
@@ -100,16 +103,18 @@ int parse(FILE * file, instruction *instructions) {
 
 			parse_C_instruction(tmp_line, c_instr);
 
-			if (c_instr->dest) {
+			if (c_instr->dest == DEST_INVALID) {
 				exit_program(EXIT_INVALID_C_DEST, line_num, line);
 			}
-			if (c_instr->comp) {
+			if (c_instr->comp == COMP_INVALID) {
 				exit_program(EXIT_INVALID_C_COMP, line_num, line);
 			}
-			if (c_instr->jump) {
+			if (c_instr->jump == JMP_INVALID) {
 				exit_program(EXIT_INVALID_C_JUMP, line_num, line);
 			}
 			instr.type = C_TYPE;
+
+			printf("C: d=%d, c=%d, j=%d\n", c_instr->dest, c_instr->comp, c_instr->jump);
 
 		}
 		// printf("%u: %c  %s\n", instr_num, inst_type, line);
@@ -198,7 +203,8 @@ void parse_C_instruction(char *line, c_instruction *instr) {
 	char* comp = strtok(NULL, s);
 
 	if (comp == NULL) {
-		comp = dest;
+		comp = malloc(strlen(dest));
+		strcpy(comp, dest);
 		dest = NULL;
 	}
 
