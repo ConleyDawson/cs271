@@ -46,11 +46,11 @@ char *strip(char *s){
  * -------------
  * iterate each line in the file and strip whitespace and comments. 
  *
- * file: pointer to FILE to parse
+ * file: pointer to FILE to parse and an emtpy instruction array
  *
- * returns: nothing
+ * returns: the number of instructions
  */
-void parse(FILE * file){
+int parse(FILE * file, instruction *instructions) {
 	
 	char line[MAX_LINE_LENGTH];
 	unsigned int line_num = 0;
@@ -113,8 +113,10 @@ void parse(FILE * file){
 
 		}
 		// printf("%u: %c  %s\n", instr_num, inst_type, line);
-		instr_num++;
+		instructions[instr_num++] = instr;
 	}
+
+	return instr_num;
 }
 
 bool is_Atype(const char *line) {
