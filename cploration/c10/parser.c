@@ -164,3 +164,25 @@ bool parse_A_instruction(const char *line, a_instruction *instr) {
 
 	return true;
 }
+
+void parse_C_instruction(char *line, c_instruction *instr) {
+	char* s = ";";
+	// Use strtok to split the string
+	char* temp = strtok(line, s);
+	char* jump = strtok(NULL, s);
+
+	s = "=";
+	char* dest = strtok(temp, s);
+	char* comp = strtok(NULL, s);
+
+	if (comp == NULL) {
+		comp = dest;
+		dest = NULL;
+	}
+
+	int a;
+	instr->jump = str_to_jumpid(jump);
+	instr->comp = str_to_compid(comp, &a);
+	instr->a = a;
+	instr->dest = str_to_destid(dest);
+}
